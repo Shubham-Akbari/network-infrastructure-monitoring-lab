@@ -4,7 +4,6 @@ Hands-on Network Operations Center (NOC) and Linux Infrastructure Monitoring lab
 
 - **Author:** Shubham Akbari
 - **Date:** 02 December 2026
-- **Report File:** [`report/Virtual_NOC_and_Grafana_Monitoring_Project.pptx`](report/Virtual_NOC_and_Grafana_Monitoring_Project.pptx)
 
 ---
 
@@ -12,11 +11,9 @@ Hands-on Network Operations Center (NOC) and Linux Infrastructure Monitoring lab
 
 ```text
 ├── README.md
-├── report/
-│   └── Virtual_NOC_and_Grafana_Monitoring_Project.pptx
-└── screenshots/
-    ├── project1-prtg/          # 13 screenshots covering setup, baseline, Apache outage & recovery
-    └── project2-grafana/       # 11 screenshots covering Node Exporter, Prometheus, Grafana & CPU spike
+└── Virtual_NOC_and_Grafana_Monitoring_Project
+├── project1-prtg/          # 6 screenshots covering setup, baseline, Apache outage & recovery
+└── project2-grafana/       # 5 screenshots covering Node Exporter, Prometheus, Grafana & CPU spike
 ```
 
 ---
@@ -56,16 +53,6 @@ Monitor core health and availability metrics (Ping, CPU Load, RAM, Disk, Network
 | **Root Cause** | `apache2` service stopped intentionally (`sudo systemctl stop apache2`) |
 | **Resolution** | Restarted service via `sudo systemctl start apache2` and verified all 10 PRTG sensors returned to **Up** |
 
-### Project 1 Screenshots
-
-| Setup & Baseline | Incident & Recovery |
-| :---: | :---: |
-| ![PRTG Welcome](screenshots/project1-prtg/01-prtg-welcome-dashboard.png)<br>*PRTG Welcome Dashboard* | ![Apache Stopped](screenshots/project1-prtg/08-incident-apache2-stopped-status.png)<br>*Apache2 Inactive (Dead)* |
-| ![SNMP Configured](screenshots/project1-prtg/03-kali-snmpd-configured.png)<br>*SNMP Daemon Active (UDP 161)* | ![PRTG Alarms](screenshots/project1-prtg/10-incident-prtg-alarms.png)<br>*PRTG HTTP & Port Alarms* |
-| ![Baseline 10 Sensors](screenshots/project1-prtg/07-prtg-baseline-all-10-sensors-up.png)<br>*All 10 Sensors Up (Baseline)* | ![All Sensors Restored](screenshots/project1-prtg/13-recovery-prtg-all-sensors-up.png)<br>*All 10 Sensors Restored* |
-
----
-
 ## Project 2: Linux Infrastructure Monitoring & Grafana Dashboard (Prometheus)
 
 ### Objective
@@ -95,15 +82,6 @@ Deploy an open-source time-series monitoring pipeline on Kali Linux (`192.168.56
 | **Root Cause** | Runaway CPU load generated via `stress-ng --cpu $(nproc) --timeout 300s &` (`stress-ng-cpu` at `84.9%` in `top`) |
 | **Resolution** | Terminated workload using `pkill stress-ng`; CPU returned to `21.0%` and load average normalized |
 
-### Project 2 Screenshots
-
-| Pipeline & Dashboard | High CPU Spike & Recovery |
-| :---: | :---: |
-| ![Prometheus Targets](screenshots/project2-grafana/02-prometheus-targets-up.png)<br>*Prometheus Scrape Targets UP* | ![High CPU top](screenshots/project2-grafana/07-incident-stress-ng-top.png)<br>*`stress-ng-cpu` Spike in `top`* |
-| ![Grafana Dashboard](screenshots/project2-grafana/05-grafana-dashboard-gauges-network.png)<br>*Grafana Gauges & Network Panel* | ![Grafana CPU 100%](screenshots/project2-grafana/08-incident-grafana-cpu-100.png)<br>*Grafana CPU Gauge at 100%* |
-| ![Grafana Uptime & Load](screenshots/project2-grafana/06-grafana-dashboard-uptime-load.png)<br>*Uptime & Load Average Panels* | ![Grafana Recovered](screenshots/project2-grafana/10-recovery-grafana-cpu-normal.png)<br>*CPU Returned to Normal (21.0%)* |
-
----
 
 ## Key Takeaways & Next Steps
 - **NOC Lifecycle Applied:** Monitor → Detect → Troubleshoot → Restore → Verify → Document.
